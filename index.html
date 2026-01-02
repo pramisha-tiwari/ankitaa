@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankita | Class IX Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Public+Sans:wght@400;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+/* TWILIGHT ROSE THEME */
+body { 
+    font-family: 'Public Sans', sans-serif; 
+    /* Deep Indigo to Rose Pink Gradient */
+    background: linear-gradient(135deg, #6366f1 0%, #f472b6 100%); 
+    color: #fff;
+    scroll-behavior: smooth;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.unbounded { 
+    font-family: 'Unbounded', sans-serif; 
+}
+
+/* NEO-BRUTALIST BOXES */
+.neo-card { 
+    background: white; 
+    border: 3px solid #000; 
+    box-shadow: 6px 6px 0px #000; 
+    border-radius: 24px; 
+    color: #000;
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    padding: 24px;
+}
+
+.neo-card:hover { 
+    transform: translate(-4px, -4px); 
+    /* White glow effect against the dark gradient */
+    box-shadow: 12px 12px 0px #fff; 
+}
+
+/* MINIMALISTIC ARCHIVE GRIDS */
+.mini-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.mini-grid img {
+    width: 100%;
+    height: 75px;
+    object-fit: cover;
+    border: 2px solid black;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.mini-grid img:hover {
+    filter: brightness(1.1);
+    transform: scale(1.02);
+}
+
+/* FORM ELEMENTS */
+input, textarea {
+    width: 100%;
+    border: 2px solid black;
+    padding: 16px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 800;
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus, textarea:focus {
+    background-color: #eef2ff; /* Light Indigo tint */
+}
+
+/* COOL BUTTONS */
+.cool-btn {
+    background: #000;
+    color: #fff;
+    padding: 16px;
+    border-radius: 15px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 2px solid #000;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cool-btn:hover {
+    background: #6366f1;
+    transform: scale(1.02);
+}
+
+/* GENDER RADIO BUTTONS */
+input[type="radio"] {
+    width: auto;
+    accent-color: #6366f1;
+    margin-right: 5px;
+}
+
+/* NAVIGATION */
+nav a {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+/* Container to hold the mini-boxes */
+.mini-archive-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px; /* Space between boxes */
+    margin-top: 10px;
+}
+
+/* The individual Text-Box */
+.item-tile {
+    background: #ffffff;
+    border: 2px solid #000000;
+    box-shadow: 3px 3px 0px #000000; /* This creates the "box" depth */
+    padding: 12px 5px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #000;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Hover effect to make it feel "Super Duper Cool" */
+.item-tile:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0px #6366f1; /* Indigo shadow on hover */
+    background: #000;
+    color: #fff;
+}
+
+/* Small label inside the tile */
+.item-tile span {
+    font-size: 8px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-top: 2px;
+}
+</style>
+</head>
+<div id="cursor" class="fixed w-6 h-6 border-2 border-black rounded-full pointer-events-none z-[100] transition-transform duration-100 ease-out hidden md:block"></div>
+
+<script>
+    const cursor = document.querySelector('#cursor');
+    document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX - 12 + 'px';
+        cursor.style.top = e.clientY - 12 + 'px';
+    });
+</script>
+<body>
+
+<nav class="fixed w-full top-0 z-50 p-4 border-b-2 border-black">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+        <div class="unbounded text-xl bg-white text-black px-3 py-1 border-2 border-black">A.</div>
+        <ul class="flex gap-6 text-[10px] font-black uppercase tracking-widest overflow-x-auto">
+            <li><a href="#home" class="hover:text-pink-400">Home</a></li>
+            <li><a href="#about" class="hover:text-pink-400">About</a></li>
+            <li><a href="#projects" class="hover:text-pink-400">Projects</a></li>
+            <li><a href="#contact" class="hover:text-pink-400">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section id="home" class="min-h-screen flex flex-col justify-center items-center text-center p-6">
+    <div class="neo-card p-2 mb-8 rotate-3">
+        <img src="pp.jpg" alt="Ankita" class="w-40 h-40 md:w-56 md:h-56 object-cover rounded-xl">
+    </div>
+    <h1 class="unbounded text-5xl md:text-8xl mb-4 tracking-tighter">I'M <span class="italic text-yellow-300">ANKITA</span></h1>
+    <p class="text-xl font-bold bg-black text-white px-4 py-2 rounded-lg">Class IX Student | Photographer | Coder</p>
+</section>
+
+<section id="about" class="max-w-6xl mx-auto p-6 grid md:grid-cols-2 gap-8 mb-20">
+    <div class="neo-card p-10 bg-white">
+        <h2 class="unbounded text-3xl mb-6">THE STORY</h2>
+        <p class="text-lg leading-relaxed opacity-80">
+            Based in Pokhara, I am a <strong>Class IX</strong> student at Shree Tribhuwan Shanti. 
+            I love finding the balance between school and my creative passions like photography and web development.
+        </p>
+    </div>
+    
+    <div class="neo-card p-10 bg-pink-50">
+        <h2 class="unbounded text-3xl mb-6">MY SKILLS</h2>
+        <div class="space-y-6">
+            <div>
+                <div class="flex justify-between font-black text-sm mb-1"><span>HTML / CSS</span><span>90%</span></div>
+                <div class="bar-bg"><div class="progress-fill" data-width="90%"></div></div>
+            </div>
+            <div>
+                <div class="flex justify-between font-black text-sm mb-1"><span>PYTHON</span><span>65%</span></div>
+                <div class="bar-bg"><div class="progress-fill" data-width="65%"></div></div>
+            </div>
+            <div>
+                <div class="flex justify-between font-black text-sm mb-1"><span>PHOTOGRAPHY</span><span>85%</span></div>
+                <div class="bar-bg"><div class="progress-fill" data-width="85%"></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="projects" class="max-w-6xl mx-auto p-6 mb-20">
+    <h2 class="unbounded text-4xl mb-12 text-center italic">THE ARCHIVES</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <div class="neo-card p-6 bg-white">
+            <h3 class="unbounded text-sm mb-2 text-pink-500">PHOTOGRAPHY</h3>
+            <p class="text-[10px] font-bold opacity-50 mb-4">Capturing Pokhara & Beyond</p>
+            <div class="mini-grid">
+                <img src="illam2.jpg.webp" alt="Ilam">
+                <img src="nature.webp" alt="Pokhara">
+                <img src="mustang.webp" alt="Nature">
+                <img src="everest2.jpg.webp" alt="Mountain">
+            </div>
+        </div>
+
+        
+
+<div class="neo-card p-6 bg-white">
+    <h3 class="unbounded text-sm mb-2 text-green-600">CODING</h3>
+    <p class="text-[10px] font-bold opacity-50 mb-4 uppercase tracking-widest">Logic & Scripts</p>
+    
+    <div class="mini-archive-grid">
+        <div class="item-tile">To Do App <span>Python</span></div>
+        <div class="item-tile">Weather Bot <span>API</span></div>
+        <div class="item-tile">Calculator <span>Python</span></div>
+        <div class="item-tile">Portfolio <span>Web</span></div>
+    </div>
+</div>
+
+<div class="neo-card p-6 bg-white">
+    <h3 class="unbounded text-sm mb-2 text-yellow-500">HOBBIES</h3>
+    <p class="text-[10px] font-bold opacity-50 mb-4 uppercase tracking-widest">Creativity & Science</p>
+    
+    <div class="mini-archive-grid">
+        <div class="item-tile">Drawing <span>Digital</span></div>
+        <div class="item-tile">Experiment <span>STEM</span></div>
+        <div class="item-tile">Writing <span>Creative</span></div>
+        <div class="item-tile">Reading <span>Knowledge</span></div>
+    </div>
+</div>
+</section>
+
+<section id="contact" class="max-w-4xl mx-auto p-6 pb-40">
+    <div class="neo-card p-10 bg-white text-center">
+        <h2 class="unbounded text-4xl mb-2">SAY HELLO</h2>
+        <p class="font-bold text-red-500 mb-8 tracking-widest uppercase text-xs">Technical Support & General Inquiries</p>
+        
+        <form class="space-y-4 text-left">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex flex-col">
+                    <label class="text-[10px] font-black ml-2 mb-1">FIRST NAME</label>
+                    <input type="text" placeholder="Firstname" class="border-2 border-black p-4 rounded-xl outline-none focus:bg-pink-50 transition">
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-[10px] font-black ml-2 mb-1">LAST NAME</label>
+                    <input type="text" placeholder="Surname" class="border-2 border-black p-4 rounded-xl outline-none focus:bg-pink-50 transition">
+                </div>
+            </div>
+
+            <div class="flex flex-col">
+                <label class="text-[10px] font-black ml-2 mb-1">EMAIL ADDRESS</label>
+                <input type="email" placeholder="acerlap81@gmail.com" class="w-full border-2 border-black p-4 rounded-xl outline-none focus:bg-pink-50 transition">
+            </div>
+
+            <div class="flex flex-col">
+                <label class="text-[10px] font-black ml-2 mb-2">GENDER</label>
+                <div class="flex gap-6 px-2">
+                    <label class="flex items-center gap-2 cursor-pointer group">
+                        <input type="radio" name="gender" class="w-5 h-5 accent-red-500">
+                        <span class="text-sm font-bold group-hover:text-red-500 transition">Male</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer group">
+                        <input type="radio" name="gender" class="w-5 h-5 accent-red-500">
+                        <span class="text-sm font-bold group-hover:text-red-500 transition">Female</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer group">
+                        <input type="radio" name="gender" class="w-5 h-5 accent-red-500">
+                        <span class="text-sm font-bold group-hover:text-red-500 transition">Other</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="flex flex-col pt-2">
+                <label class="text-[10px] font-black ml-2 mb-1">MESSAGE</label>
+                <textarea placeholder="How can I help you today?" class="w-full border-2 border-black p-4 rounded-xl outline-none focus:bg-pink-50 transition" rows="4"></textarea>
+            </div>
+
+            <button class="cool-btn w-full mt-4 py-5 text-lg shadow-[4px_4px_0px_#000] hover:shadow-none">
+                SEND SIGNAL <i class="fas fa-paper-plane ml-2"></i>
+            </button>
+        </form>
+
+        <div class="mt-12 flex justify-center gap-10 text-3xl text-black">
+            <a href="#" class="hover:text-pink-500 hover:-translate-y-1 transition"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="hover:text-red-500 hover:-translate-y-1 transition"><i class="fab fa-github"></i></a>
+            <a href="#" class="hover:text-blue-600 hover:-translate-y-1 transition"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </div>
+</section>
+        </form>
+
+        <div class="mt-10 flex justify-center gap-8 text-3xl text-black">
+            <a href="#"><i class="fab fa-instagram hover:text-pink-500"></i></a>
+            <a href="#"><i class="fab fa-github hover:text-red-500"></i></a>
+            <a href="#"><i class="fab fa-linkedin hover:text-blue-600"></i></a>
+        </div>
+    </div>
+</section>
+
+<footer class="text-center p-10 opacity-50 font-bold text-[10px] tracking-[0.5em] uppercase">
+    Built with Fire by Ankita © 2026
+</footer>
+
+<script>
+    // Skill Bar Animation on Scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const bar = entry.target.querySelector('.progress-fill');
+                if(bar) bar.style.width = bar.getAttribute('data-width');
+            }
+        });
+    }, { threshold: 0.5 });
+
+    observer.observe(document.querySelector('#skills-container') || document.querySelector('#about'));
+    
+    // Smooth width trigger for all progress bars
+    window.addEventListener('scroll', () => {
+        document.querySelectorAll('.progress-fill').forEach(bar => {
+            const rect = bar.getBoundingClientRect();
+            if(rect.top < window.innerHeight) {
+                bar.style.width = bar.getAttribute('data-width');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
